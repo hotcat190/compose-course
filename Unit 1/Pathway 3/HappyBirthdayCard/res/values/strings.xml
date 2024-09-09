@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Greeting Card</string>
+    <string name="happy_birthday_to">Happy Birthday %1$s!</string>
+    <string name="signature_text">From %1$s</string>
+    <string name="to">You</string>
+    <string name="from">Me</string>
+</resources>

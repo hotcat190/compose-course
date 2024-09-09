@@ -1,10 +1,13 @@
 package com.example.greetingcard
 
 import android.os.Bundle
+import android.provider.Settings.Global.getString
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -14,14 +17,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.greetingcard.ui.theme.HappyBirthdayTheme
-
-const val to = "{to}"
-const val from = "{from}"
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,7 +36,10 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    GreetingText(to = "to", from = "from", modifier = Modifier.padding(8.dp))
+                    GreetingImage(
+                        to = stringResource(R.string.to),
+                        from = stringResource(R.string.from)
+                    )
                 }
             }
         }
@@ -42,23 +48,42 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun GreetingText(to: String, from: String, modifier: Modifier = Modifier) {
-    Column (
+    Column(
         verticalArrangement = Arrangement.Center,
         modifier = modifier
     ) {
         Text(
-            text = "Happy Birthday $to!",
+            text = stringResource(R.string.happy_birthday_to, to),
             fontSize = 100.sp,
             lineHeight = 116.sp,
             textAlign = TextAlign.Center
         )
         Text(
-            text = "From $from",
+            text = stringResource(R.string.signature_text, from),
             fontSize = 36.sp,
             modifier = Modifier
                 .padding(16.dp)
-                .align(Alignment.End)
+                .align(Alignment.CenterHorizontally)
         )
+    }
+}
+
+@Composable
+fun GreetingImage(to: String, from: String, modifier: Modifier = Modifier) {
+    val image = painterResource(R.drawable.androidparty)
+    Box {
+        Image(
+            painter = image,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            alpha = 0.5F
+        )
+        GreetingText(
+            to,
+            from,
+            modifier
+                .fillMaxSize()
+                .padding(8.dp))
     }
 }
 
@@ -66,6 +91,6 @@ fun GreetingText(to: String, from: String, modifier: Modifier = Modifier) {
 @Composable
 fun BirthdayCardPreview() {
     HappyBirthdayTheme {
-        GreetingText(to = to, from = from)
+        GreetingImage(to = stringResource(R.string.to), from = stringResource(R.string.from))
     }
 }

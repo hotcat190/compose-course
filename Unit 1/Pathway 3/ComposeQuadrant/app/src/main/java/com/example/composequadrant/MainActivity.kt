@@ -136,7 +136,10 @@ fun ColumnQuadrant(modifier: Modifier = Modifier) {
     )
 }
 
-@Preview(showBackground = true)
+@Preview(
+    widthDp = 360,
+    heightDp = 640,
+)
 @Composable
 fun GreetingPreview() {
     ComposeQuadrantTheme {

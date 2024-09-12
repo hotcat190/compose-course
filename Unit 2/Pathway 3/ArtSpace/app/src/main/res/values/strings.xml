@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">ArtSpace</string>
+    <string name="title_mona_lisa">Mona Lisa</string>
+    <string name="author_leonardo_da_vinci">Leonardo da Vinci</string>
+    <string name="year_mona_lisa">1503–1506</string>
+    <string name="title_starry_night">Starry Night</string>
+    <string name="author_van_gogh">Van Gogh</string>
+    <string name="year_starry_night">1889</string>
+    <string name="title_composition_ii_in_red__blue__and_yellow">Composition with Red, Blue and Yellow</string>
+    <string name="author_piet_mondriaan">Piet Mondrian</string>
+    <string name="year_1930">1930</string>
+</resources>

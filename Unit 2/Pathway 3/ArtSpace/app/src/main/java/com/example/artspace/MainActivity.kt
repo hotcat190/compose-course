@@ -67,7 +67,7 @@ fun ArtSpaceApp(modifier: Modifier = Modifier) {
         ArtworkInfo(currentArtwork)
         NavigationButtons(
             id = currentArtworkId,
-            onClick = { currentArtworkId = it }
+            onClick = { currentArtworkId = it },
         )
     }
 
@@ -150,7 +150,7 @@ fun NavigationButtons(
     Row(
         modifier = Modifier
             .padding(
-                bottom = 20.dp,
+                bottom = 30.dp,
                 top = 5.dp
             )
     ){

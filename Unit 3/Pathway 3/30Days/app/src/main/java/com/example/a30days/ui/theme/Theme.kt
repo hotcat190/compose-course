@@ -1,0 +1,25 @@
+package com.example.a30days.ui.theme
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.ui.graphics.Color
+
+@Immutable
+data class ColorFamily(
+    val color: Color,
+    val onColor: Color,
+    val colorContainer: Color,
+    val onColorContainer: Color,
+)
+
+@Composable
+fun AppTheme(
+    content: @Composable () -> Unit,
+) {
+    MaterialTheme(
+        typography = AppTypography,
+        content = content
+    )
+}
+

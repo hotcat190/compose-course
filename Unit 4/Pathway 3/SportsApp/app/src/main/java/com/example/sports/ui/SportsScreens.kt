@@ -443,7 +443,7 @@ fun SportsListPreview() {
 
 @Preview(showBackground = true)
 @Composable
-fun ReplyAppCompactPreview() {
+fun SportsAppCompactPreview() {
     SportsTheme {
         Surface {
             SportsApp(
@@ -456,7 +456,7 @@ fun ReplyAppCompactPreview() {
 
 @Preview(showBackground = true, widthDp = 700)
 @Composable
-fun ReplyAppMediumPreview() {
+fun SportsAppMediumPreview() {
     SportsTheme {
         Surface {
             SportsApp(
@@ -469,7 +469,7 @@ fun ReplyAppMediumPreview() {
 
 @Preview(showBackground = true, widthDp = 1000)
 @Composable
-fun ReplyAppExpandedPreview() {
+fun SportsAppExpandedPreview() {
     SportsTheme {
         Surface {
             SportsApp(

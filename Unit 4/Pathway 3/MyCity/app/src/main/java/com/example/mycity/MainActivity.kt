@@ -22,8 +22,9 @@ class MainActivity : ComponentActivity() {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     val windowSize = calculateWindowSizeClass(this)
                     MyCityApp(
-                        windowSize = windowSize.widthSizeClass
-                    ){}
+                        windowSize = windowSize.widthSizeClass,
+                        onBackPressed = ::finish
+                    )
                 }
             }
         }

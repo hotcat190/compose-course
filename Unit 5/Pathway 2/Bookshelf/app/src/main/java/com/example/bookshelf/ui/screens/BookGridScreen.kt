@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -19,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
@@ -34,8 +36,10 @@ fun BookGridScreen(
     LazyVerticalGrid(
         columns = GridCells.Adaptive(150.dp),
         modifier = Modifier
-            .padding(top = 16.dp),
-        contentPadding = contentPadding,
+            .padding(
+                top = 16.dp,
+                bottom = contentPadding.calculateBottomPadding()
+            )
     ) {
         items(items = books, key = { book -> book.id }) { book ->
             BookCard(
@@ -45,9 +49,6 @@ fun BookGridScreen(
                     .fillMaxWidth()
                     .aspectRatio(0.67f)
             )
-        }
-        item {
-            Spacer(Modifier.height(32.dp))
         }
     }
 }

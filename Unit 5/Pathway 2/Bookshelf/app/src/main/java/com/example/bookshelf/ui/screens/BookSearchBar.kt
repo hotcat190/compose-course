@@ -3,6 +3,7 @@ package com.example.bookshelf.ui.screens
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
@@ -40,8 +41,8 @@ fun BookSearchBar(
         query = query,
         onQueryChange = { query = it },
         onSearch = {
-            searchAction(query)
             active = false
+            searchAction(query)
             searchItems.add(query)
         },
         active = active,
@@ -79,7 +80,8 @@ fun BookSearchBar(
                     contentDescription = "Clear"
                 )
             }
-        }
+        },
+        modifier = Modifier.fillMaxWidth()
     ) {
         searchItems.fastForEachReversed {
             Row(modifier = Modifier.padding(14.dp)) {

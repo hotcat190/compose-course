@@ -76,7 +76,12 @@ fun BookshelfApp() {
                         )
 
                     is BooksUiState.Loading -> LoadingScreen(Modifier.fillMaxSize())
-                    is BooksUiState.Success -> BookGridScreen(books = booksUiState.books)
+                    is BooksUiState.Success ->
+                        BookGridScreen(
+                            books = booksUiState.books,
+                            contentPadding = contentPadding
+                        )
+
                     is BooksUiState.NoResult -> NoResultScreen(Modifier.fillMaxSize())
                 }
             }

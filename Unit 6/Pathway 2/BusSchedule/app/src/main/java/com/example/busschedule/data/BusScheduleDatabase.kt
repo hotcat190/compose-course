@@ -7,7 +7,7 @@ import androidx.room.RoomDatabase
 import kotlin.concurrent.Volatile
 
 @Database(entities = [BusSchedule::class], version = 1)
-abstract class BusScheduleDatabase: RoomDatabase() {
+abstract class BusScheduleDatabase : RoomDatabase() {
     abstract fun busScheduleDao(): BusScheduleDao
 
     companion object {
@@ -15,8 +15,9 @@ abstract class BusScheduleDatabase: RoomDatabase() {
         private var Instance: BusScheduleDatabase? = null
 
         fun getDatabase(context: Context): BusScheduleDatabase {
-            return Instance?: synchronized(this) {
+            return Instance ?: synchronized(this) {
                 Room.databaseBuilder(context, BusScheduleDatabase::class.java, "schedule_database")
+                    .createFromAsset("database/bus_schedule.db")
                     .fallbackToDestructiveMigration()
                     .build()
                     .also { Instance = it }

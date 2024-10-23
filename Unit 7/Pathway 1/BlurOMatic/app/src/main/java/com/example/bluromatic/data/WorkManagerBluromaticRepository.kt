@@ -58,7 +58,6 @@ class WorkManagerBluromaticRepository(context: Context) : BluromaticRepository {
             .setRequiresStorageNotLow(true)
             .build()
 
-//        var continuation = workManager.beginWith(OneTimeWorkRequest.from(CleanupWorker::class.java))
         var continuation = workManager
             .beginUniqueWork(
                 IMAGE_MANIPULATION_WORK_NAME,
@@ -70,9 +69,8 @@ class WorkManagerBluromaticRepository(context: Context) : BluromaticRepository {
         blurBuilder.setInputData(createInputDataForWorkRequest(blurLevel, imageUri))
         blurBuilder.setConstraints(constraints)
 
-//        workManager.enqueue(blurBuilder.build())
-
         continuation = continuation.then(blurBuilder.build())
+
         val save = OneTimeWorkRequestBuilder<SaveImageToFileWorker>()
             .addTag(TAG_OUTPUT)
             .build()

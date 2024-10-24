@@ -75,6 +75,9 @@ dependencies {
     implementation("androidx.core:core-ktx:1.10.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.1")
     implementation("androidx.navigation:navigation-compose:2.7.0")
+    implementation("androidx.compose.ui:ui-test-junit4-android:1.7.4")
+    testImplementation("junit:junit:4.12")
+    androidTestImplementation("junit:junit:4.12")
 
     debugImplementation("androidx.compose.ui:ui-test-manifest")
     debugImplementation("androidx.compose.ui:ui-tooling")
